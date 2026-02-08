@@ -1,0 +1,19 @@
+<section class="banner-section">
+  <div class="container">
+    <h1>{{ section.settings.banner_title }}</h1>
+    <p>{{ section.settings.banner_subtitle }}</p>
+    <a href="{{ section.settings.banner_btn_link }}" class="btn">{{ section.settings.banner_btn_text }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Banner Section",
+  "settings": [
+    { "type": "text", "id": "banner_title", "label": "Title", "default": "Your Banner Title" },
+    { "type": "text", "id": "banner_subtitle", "label": "Subtitle", "default": "Your Subtitle" },
+    { "type": "url", "id": "banner_btn_link", "label": "Button Link", "default": "#" },
+    { "type": "text", "id": "banner_btn_text", "label": "Button Text", "default": "Shop Now" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,179 @@
+/* ================================
+   GLOBAL & BASE STYLES
+================================ */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Helvetica Neue', Arial, sans-serif; color:#333; line-height:1.6; }
+a { text-decoration:none; color:inherit; }
+.container { width:90%; max-width:1200px; margin:0 auto; }
+
+/* ================================
+   BUTTON STYLES & BANNER ANIMATION
+================================ */
+.btn {
+    padding:12px 30px;
+    font-weight:600;
+    color:#fff;
+    background-color:#ff6f61;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    display:inline-block;
+}
+
+.banner-section .btn:hover {
+    animation: bounce 0.5s;
+    background-color:#ff4a3d;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.2);
+}
+
+@keyframes bounce {
+    0%   { transform: translateY(0); }
+    30%  { transform: translateY(-8px); }
+    50%  { transform: translateY(-5px); }
+    70%  { transform: translateY(-2px); }
+    100% { transform: translateY(0); }
+}
+
+/* ================================
+   BANNER SECTION (Figma comp-212)
+================================ */
+.banner-section {
+    width: 311px;
+    height: 132px;
+    border-radius:5px;
+    border:1px dashed #9747FF;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.banner-section h1 { font-size:1.4rem; margin-bottom:8px; }
+.banner-section p { font-size:1rem; margin-bottom:12px; }
+
+/* ================================
+   GRID SECTION (Figma comp-208 to 213)
+================================ */
+.products-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(311px,1fr));
+    gap:20px;
+}
+
+.product-card {
+    width:311px;
+    height:260.477px;
+    border-radius:5px;
+    border:1px dashed #9747FF;
+    overflow:hidden;
+    transition:all 0.3s ease;
+}
+
+.product-card:hover { 
+    box-shadow:0px 3px 4px rgba(0,0,0,0.2); 
+    transform:translateY(-3px); 
+}
+
+.product-card img { width:100%; height:auto; display:block; }
+.product-info { padding:15px; text-align:center; }
+.product-info h3 { font-size:1.1rem; margin-bottom:10px; }
+.product-info p { font-size:0.9rem; color:#777; margin-bottom:15px; }
+
+/* ================================
+   POPUP STYLES
+================================ */
+.popup { 
+    position:fixed; 
+    top:0; left:0; 
+    width:100%; 
+    height:100%; 
+    background:rgba(0,0,0,0.5); 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    z-index:1000; 
+}
+
+.popup-inner { 
+    background:#fff; 
+    padding:20px; 
+    border-radius:8px; 
+    width:90%; 
+    max-width:500px; 
+    position:relative; 
+}
+
+#popup-close { 
+    position:absolute; 
+    top:10px; 
+    right:15px; 
+    font-size:1.5rem; 
+    cursor:pointer; 
+}
+
+.hidden { display:none; }
+
+/* ================================
+   SMALL GROUP ELEMENTS (grp)
+================================ */
+.grp { width:22px; height:22px; box-shadow:0px 3px 4px rgba(0,0,0,0.2); }
+.grp-inner-small { width:15.714px; height:15.714px; border:1px solid #000; box-shadow:0px 3px 4px rgba(0,0,0,0.2); }
+.grp-inner-smaller { width:12.728px; height:12.999px; border:2px solid #000; }
+
+/* ================================
+   RESPONSIVE / MOBILE OPTIMIZED
+================================ */
+@media(max-width:768px){
+    /* GRID & BANNER */
+    .products-grid { 
+        grid-template-columns:1fr;      /* Stack products */
+        gap:15px;                        /* Smaller gap */
+    }
+    .banner-section { 
+        width:90%; 
+        height:auto; 
+        padding:15px;
+    }
+    .banner-section h1 { font-size:1.2rem; }
+    .banner-section p { font-size:0.95rem; }
+    .banner-section .btn { 
+        padding:10px 25px; 
+        font-size:0.95rem;
+    }
+    .product-info h3 { font-size:1rem; }
+    .product-info p { font-size:0.85rem; }
+    .product-card { 
+        width:100%; 
+        height:auto; 
+    }
+
+    /* POPUP MOBILE OPTIMIZATION */
+    .popup-inner {
+        width:95%;          /* Almost full width */
+        max-width:none;     /* Remove desktop max-width */
+        padding:15px;       /* Smaller padding for mobile */
+        overflow-y:auto;    /* Scroll if content taller than screen */
+        max-height:90vh;    /* Prevent popup exceeding screen height */
+    }
+    #popup-close {
+        font-size:1.3rem;
+        top:8px;
+        right:10px;
+    }
+    #popup-title { font-size:1.2rem; margin-bottom:8px; }
+    #popup-price { font-size:1rem; margin-bottom:6px; }
+    #popup-description { font-size:0.9rem; margin-bottom:10px; }
+    #popup-variants {
+        width:100%;
+        padding:8px;
+        font-size:0.95rem;
+        margin-bottom:10px;
+    }
+    #add-to-cart {
+        width:100%;
+        padding:10px;
+        font-size:0.95rem;
+    }
+}
