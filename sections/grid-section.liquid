@@ -1,0 +1,111 @@
+<section class="products-grid-section">
+  <div class="container products-grid">
+    {% for block in section.blocks %}
+      <div class="product-card" data-product-handle="{{ block.settings.product }}">
+        {% assign product = all_products[block.settings.product] %}
+        <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title }}">
+        <div class="product-info">
+          <h3>{{ product.title }}</h3>
+          <p>{{ product.price | money }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- POPUP -->
+  <div id="product-popup" class="popup hidden">
+    <div class="popup-inner">
+      <span id="popup-close">&times;</span>
+      <h2 id="popup-title"></h2>
+      <p id="popup-price"></p>
+      <p id="popup-description"></p>
+      <select id="popup-variants"></select>
+      <button id="add-to-cart" class="btn">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Grid Section",
+  "blocks": [
+    {
+      "type": "product_block",
+      "name": "Product Block",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Select Product" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Product Grid", "category": "Products" }
+  ]
+}
+{% endschema %}
+
+{% javascript %}
+document.addEventListener("DOMContentLoaded", function() {
+  const popup = document.getElementById("product-popup");
+  const popupClose = document.getElementById("popup-close");
+  const popupTitle = document.getElementById("popup-title");
+  const popupPrice = document.getElementById("popup-price");
+  const popupDescription = document.getElementById("popup-description");
+  const popupVariants = document.getElementById("popup-variants");
+  const addToCartBtn = document.getElementById("add-to-cart");
+
+  const productCards = document.querySelectorAll(".product-card");
+
+  productCards.forEach(card => {
+    card.addEventListener("click", async () => {
+      const handle = card.dataset.productHandle;
+      const res = await fetch(`/products/${handle}.js`);
+      const product = await res.json();
+
+      popupTitle.textContent = product.title;
+      popupPrice.textContent = Shopify.formatMoney(product.price);
+      popupDescription.textContent = product.description;
+
+      popupVariants.innerHTML = "";
+      product.variants.forEach(variant => {
+        const option = document.createElement("option");
+        option.value = variant.id;
+        option.textContent = variant.title;
+        popupVariants.appendChild(option);
+      });
+
+      popup.classList.remove("hidden");
+    });
+  });
+
+  popupClose.addEventListener("click", () => {
+    popup.classList.add("hidden");
+  });
+
+  addToCartBtn.addEventListener("click", async () => {
+    const variantId = popupVariants.value;
+    const selectedVariant = popupVariants.selectedOptions[0].textContent;
+
+    await fetch("/cart/add.js", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: variantId, quantity: 1 })
+    });
+
+    // Special logic: add Soft Winter Jacket if Black/Medium
+    if (selectedVariant === "Black / Medium") {
+      const softJacket = all_products["soft-winter-jacket"];
+      if (softJacket) {
+        const jacketVariantId = softJacket.variants[0].id;
+        await fetch("/cart/add.js", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: jacketVariantId, quantity: 1 })
+        });
+      }
+    }
+
+    popup.classList.add("hidden");
+    alert("Added to cart!");
+  });
+});
+{% endjavascript %}
